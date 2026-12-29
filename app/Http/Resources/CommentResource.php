@@ -18,6 +18,7 @@ class CommentResource extends JsonResource
             'report_id' => $this->report_id,
             'user_id' => $this->user_id,
             'author_name' => $this->user?->name ?? 'Pengguna',
+            'author_verified' => (bool) ($this->user?->is_google_verified ?? false),
             'comment' => $this->comment,
             'image_url' => $firstImage ? $baseUrl.'/storage/'.ltrim($firstImage->image_path, '/') : null,
             'can_delete' => $authUser

@@ -15,6 +15,10 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'role' => $this->role,
+            'auth_provider' => $this->auth_provider ?? 'local',
+            'is_google_verified' => (bool) $this->is_google_verified,
+            'avatar_url' => $this->avatar_url,
+            'has_password' => $this->hasPassword(),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

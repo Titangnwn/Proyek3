@@ -13,8 +13,12 @@ class UpdatePasswordRequest extends FormRequest
 
     public function rules(): array
     {
+        $hasPassword = $this->user()?->hasPassword() ?? true;
+
         return [
-            'current_password' => ['required', 'string', 'current_password'],
+            'current_password' => $hasPassword
+                ? ['required', 'string', 'current_password']
+                : ['nullable', 'string'],
             'password' => ['required', 'string', 'min:6', 'max:100', 'confirmed'],
         ];
     }

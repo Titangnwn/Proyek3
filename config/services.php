@@ -39,4 +39,10 @@ return [
         'stale_ttl' => (int) env('BMKG_STALE_TTL', 43200),
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID', ''),
+        'tokeninfo_endpoint' => env('GOOGLE_TOKENINFO_URL', 'https://oauth2.googleapis.com/tokeninfo'),
+        'timeout' => (int) env('GOOGLE_AUTH_TIMEOUT', 10),
+    ],
+
 ];

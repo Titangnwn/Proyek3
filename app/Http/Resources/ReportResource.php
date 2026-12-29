@@ -22,6 +22,8 @@ class ReportResource extends JsonResource
             'id' => $this->id,
             'user_id' => $this->user_id,
             'reporter_name' => $this->user?->name ?? 'Masyarakat',
+            'reporter_verified' => (bool) ($this->user?->is_google_verified ?? false),
+            'reporter_auth_provider' => $this->user?->auth_provider ?? 'local',
             'reporter_email' => $this->when($isAdminOrOwner, $this->user?->email),
             'category' => $this->category,
             'title' => $this->title,

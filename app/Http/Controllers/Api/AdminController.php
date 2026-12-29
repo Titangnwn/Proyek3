@@ -27,6 +27,8 @@ class AdminController extends Controller
         $stats = $this->reportService->getStatistics();
         $stats['total_users'] = User::query()->count();
         $stats['total_admins'] = User::query()->where('role', 'admin')->count();
+        $stats['verified_google_users'] = User::query()->where('is_google_verified', true)->count();
+        $stats['local_users'] = User::query()->where('is_google_verified', false)->count();
 
         return response()->json([
             'success' => true,

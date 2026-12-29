@@ -21,9 +21,14 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'google_id',
+        'auth_provider',
+        'is_google_verified',
+        'avatar_url',
         'phone',
         'password',
         'role',
+        'email_verified_at',
     ];
 
     /**
@@ -45,8 +50,14 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'is_google_verified' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+    public function hasPassword(): bool
+    {
+        return ! empty($this->password);
     }
 
     public function isAdmin(): bool
